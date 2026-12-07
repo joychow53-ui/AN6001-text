@@ -4,11 +4,10 @@ import gradio as gr
 vectorizer=joblib.load('vectorizer.pkl')
 model=joblib.load('model.pkl')
 
-q=input("Enter yur query: ")
-
 def predict(headline):
   X_emb=vectorizer.transform([q])
   pred=model.predict(X_emb)
   return pred
+  
 iface=gr.Interface(fn=predict, inputs="text", outputs="text")
 iface.launch(server_name="0.0.0.0")
